@@ -34,6 +34,6 @@ RUN chmod +x /home/node/entrypoint.sh
 ENV HOME=/home/node
 USER node
 
-EXPOSE 18789
+EXPOSE 18789 18900
 
 ENTRYPOINT ["/home/node/entrypoint.sh"]

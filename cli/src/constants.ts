@@ -35,22 +35,23 @@ export const BOT_PROVIDERS = [
 
 export const BOT_MODELS: Record<string, ModelOption[]> = {
   openai: [
-    { label: 'GPT-4.1 Mini', value: 'openai/gpt-4.1-mini', desc: 'Fast, affordable' },
-    { label: 'GPT-4.1', value: 'openai/gpt-4.1', desc: 'Smartest OpenAI model' },
-    { label: 'GPT-4.1 Nano', value: 'openai/gpt-4.1-nano', desc: 'Cheapest' },
+    { label: 'GPT-5.4', value: 'openai/gpt-5.4', desc: 'Most capable OpenAI model' },
+    { label: 'GPT-5 Mini', value: 'openai/gpt-5-mini', desc: 'Fast, affordable' },
+    { label: 'GPT-4.1 Mini', value: 'openai/gpt-4.1-mini', desc: 'Legacy, cheapest' },
   ],
   'openai-codex': [
-    { label: 'GPT-4.1 Mini', value: 'openai-codex/gpt-4.1-mini', desc: 'Fast, affordable' },
-    { label: 'GPT-4.1', value: 'openai-codex/gpt-4.1', desc: 'Smartest OpenAI model' },
-    { label: 'GPT-5.3 Codex', value: 'openai-codex/gpt-5.3-codex', desc: 'ChatGPT subscription model' },
+    { label: 'GPT-5.4', value: 'openai-codex/gpt-5.4', desc: 'Most capable' },
+    { label: 'GPT-5.3 Codex', value: 'openai-codex/gpt-5.3-codex', desc: 'Best for agentic coding' },
   ],
   anthropic: [
-    { label: 'Claude Haiku 4.5', value: 'anthropic/claude-haiku-4-5', desc: 'Fast, affordable' },
-    { label: 'Claude Sonnet 4.6', value: 'anthropic/claude-sonnet-4-6', desc: 'Smartest Anthropic model' },
+    { label: 'Claude Sonnet 4.6', value: 'anthropic/claude-sonnet-4-6', desc: 'Fast, highly capable' },
+    { label: 'Claude Opus 4.6', value: 'anthropic/claude-opus-4-6', desc: 'Most capable Anthropic model' },
+    { label: 'Claude Haiku 4.5', value: 'anthropic/claude-haiku-4-5', desc: 'Cheapest' },
   ],
   gemini: [
     { label: 'Gemini 2.5 Flash', value: 'gemini/gemini-2.5-flash', desc: 'Fast, affordable' },
-    { label: 'Gemini 2.5 Pro', value: 'gemini/gemini-2.5-pro-preview-05-06', desc: 'Smartest Gemini model' },
+    { label: 'Gemini 3.1 Pro', value: 'gemini/gemini-3.1-pro-preview', desc: 'Most capable Gemini model' },
+    { label: 'Gemini 3.1 Flash Lite', value: 'gemini/gemini-3.1-flash-lite-preview', desc: 'Cheapest' },
   ],
 };
 
@@ -60,11 +61,11 @@ export const EXTRACTION_MODELS: Record<string, ModelOption[]> = {
     { label: 'Gemini 2.5 Flash', value: 'gemini-2.5-flash', desc: 'More capable' },
   ],
   openai: [
-    { label: 'GPT-4.1 Mini', value: 'gpt-4.1-mini', desc: 'Fast, affordable' },
-    { label: 'GPT-4.1 Nano', value: 'gpt-4.1-nano', desc: 'Cheapest' },
+    { label: 'GPT-5 Mini', value: 'gpt-5-mini', desc: 'Fast, affordable' },
+    { label: 'GPT-4.1 Mini', value: 'gpt-4.1-mini', desc: 'Legacy, cheapest' },
   ],
   anthropic: [
-    { label: 'Claude Haiku 4.5', value: 'claude-haiku-4-5-20251001', desc: 'Fast' },
+    { label: 'Claude Haiku 4.5', value: 'claude-haiku-4-5-20251001', desc: 'Fast, cheapest' },
   ],
 };
 

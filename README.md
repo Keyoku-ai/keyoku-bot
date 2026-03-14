@@ -76,16 +76,16 @@ The setup wizard asks for your LLM provider, API key, and channel — then gener
 ## How It Works
 
 ```
-                    ┌─────────────────────────────┐
-                    │        Your LLM              │
-                    │   (OpenAI / Anthropic /       │
-                    │         Gemini)               │
-                    └──────────┬──────────────────┘
-                               │
+                  ┌───────────────────────────┐
+                  │          Your LLM         │
+                  │   (OpenAI / Anthropic /   │
+                  │          Gemini)          │
+                  └─────────────┬─────────────┘
+                                │
   ┌──────────────┐    ┌────────▼────────┐    ┌──────────────────┐
-  │   Telegram   │◀──▶│    OpenClaw     │◀──▶│  Keyoku Engine   │
-  │   Discord    │    │    Gateway      │    │                  │
-  │   API        │    │                 │    │  Memory storage  │
+  │  Telegram    │◀──▶│    OpenClaw     │◀──▶│  Keyoku Engine   │
+  │  Discord     │    │    Gateway      │    │                  │
+  │  API         │    │                 │    │  Memory storage  │
   └──────────────┘    │  Sessions       │    │  Semantic search │
                       │  Tool use       │    │  Knowledge graph │
                       │  Channels       │    │  Heartbeat       │
@@ -125,13 +125,13 @@ Edit `.env`:
 
 ```env
 # OpenAI (API key)
-BOT_MODEL=openai/gpt-4.1-mini
+BOT_MODEL=openai/gpt-5.4
 
 # OpenAI (ChatGPT subscription — no API key)
-BOT_MODEL=openai-codex/gpt-4.1-mini
+BOT_MODEL=openai-codex/gpt-5.4
 
 # Anthropic
-BOT_MODEL=anthropic/claude-haiku-4-5
+BOT_MODEL=anthropic/claude-sonnet-4-6
 
 # Gemini
 BOT_MODEL=gemini/gemini-2.5-flash
@@ -199,7 +199,7 @@ Create an app at the [Developer Portal](https://discord.com/developers/applicati
 </td>
 <td>
 
-Skip the channel step during init. Access your bot via the OpenClaw API at `localhost:18789`.
+Skip the channel step during init. Access your bot via the OpenClaw API at `localhost:18790`.
 
 </td>
 </tr>
@@ -210,13 +210,20 @@ Skip the channel step during init. Access your bot via the OpenClaw API at `loca
 ## Commands
 
 ```bash
+# Docker
 docker compose logs -f          # View logs
 docker compose restart          # Apply config changes
 docker compose down             # Stop the bot
 docker compose up -d            # Start the bot
+
+# Diagnostics
+npx @keyoku/bot status          # Health, memory stats, watcher, config
+npx @keyoku/bot search "query"  # Test memory recall
+npx @keyoku/bot memories        # List stored memories
+npx @keyoku/bot watcher         # Watcher status and tick history
 ```
 
-Dashboard: `http://localhost:18789`
+Dashboard: `http://localhost:18790`
 
 <br>
 
@@ -229,6 +236,15 @@ keyoku-bot/
 ├── Dockerfile                  # Extends OpenClaw + installs Keyoku
 ├── entrypoint.sh               # Generates openclaw.json at startup
 ├── openclaw.template.json      # Config template (env var substitution)
+├── cli/                        # npx @keyoku/bot CLI
+│   └── src/
+│       ├── index.ts            # CLI entry point
+│       ├── init.ts             # Setup wizard logic
+│       ├── status.ts           # Diagnostic commands (status, search, memories, watcher)
+│       ├── constants.ts        # Providers, models, channels
+│       └── prompts.ts          # Interactive prompts
+├── scripts/
+│   └── install-keyoku.sh       # Installs engine + plugin in Docker
 └── workspace/
     ├── IDENTITY.md             # Bot personality
     ├── SOUL.md                 # Behavior rules

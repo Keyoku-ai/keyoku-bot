@@ -1,10 +1,10 @@
 services:
   keyoku-bot:
     image: ghcr.io/keyoku-ai/keyoku-bot:latest
-    # Uncomment to build locally instead of using the pre-built image:
-    # build: .
+    # build: .  # Uncomment for local builds
     ports:
-      - "18789:18789"
+      - "18790:18789"
+      - "18900"
     env_file:
       - .env
     volumes:

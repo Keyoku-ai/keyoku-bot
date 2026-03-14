@@ -8,10 +8,23 @@
 import { writeFileSync, existsSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
-import { join } from 'node:path';
+import { join, dirname } from 'node:path';
 
 import { c, BANNER, BOT_PROVIDERS, BOT_MODELS, EXTRACTION_MODELS, EMBEDDING_PROVIDERS, CHANNELS } from './constants.js';
 import { prompt, promptSecret, choose, confirm, stepHeader, log, success, warn, info, fail, closeTtyReadline, setTotalSteps } from './prompts.js';
+
+/** Find the project root by walking up from cwd looking for docker-compose.yml */
+function findProjectRoot(): string {
+  let dir = process.cwd();
+  while (true) {
+    if (existsSync(join(dir, 'docker-compose.yml'))) return dir;
+    const parent = dirname(dir);
+    if (parent === dir) break; // reached filesystem root
+    dir = parent;
+  }
+  // Fallback: cwd (npx case where user is already in project root)
+  return process.cwd();
+}
 
 export async function runInit(): Promise<void> {
   // ── Banner ──
@@ -21,6 +34,9 @@ export async function runInit(): Promise<void> {
   console.log('');
 
   setTotalSteps(9);
+
+  // Resolve project root (where docker-compose.yml lives)
+  const projectRoot = findProjectRoot();
 
   // Track collected env vars
   const env: Record<string, string> = {};
@@ -120,14 +136,21 @@ export async function runInit(): Promise<void> {
   stepHeader('Memory extraction LLM');
   log('Keyoku uses a separate LLM for memory extraction (can be cheaper).');
 
-  const extractionOptions = [
-    { label: `Same as bot (${providerInfo.label})`, value: botProvider, desc: 'No extra key needed' },
-    ...BOT_PROVIDERS.filter(p => p.value !== botProvider).map(p => ({
-      label: p.label,
-      value: p.value,
-      desc: p.value === 'gemini' ? 'Cheapest option' : undefined,
-    })),
-  ];
+  // openai-codex uses OAuth (no API key) — can't be used for extraction
+  const extractionOptions = useOAuth
+    ? [
+        { label: 'Google Gemini', value: 'gemini', desc: 'Cheapest option' },
+        { label: 'OpenAI (API key)', value: 'openai', desc: 'Requires separate API key' },
+        { label: 'Anthropic', value: 'anthropic', desc: 'Requires API key' },
+      ]
+    : [
+        { label: `Same as bot (${providerInfo.label})`, value: botProvider, desc: 'No extra key needed' },
+        ...BOT_PROVIDERS.filter(p => p.value !== botProvider && p.value !== 'openai-codex').map(p => ({
+          label: p.label,
+          value: p.value,
+          desc: p.value === 'gemini' ? 'Cheapest option' : undefined,
+        })),
+      ];
 
   const extractionProvider = await choose('Extraction provider?', extractionOptions, 0);
   env['KEYOKU_EXTRACTION_PROVIDER'] = extractionProvider;
@@ -296,7 +319,7 @@ export async function runInit(): Promise<void> {
 
   lines.push('');
 
-  const envPath = join(process.cwd(), '.env');
+  const envPath = join(projectRoot, '.env');
   if (existsSync(envPath)) {
     const overwrite = await confirm('A .env file already exists. Overwrite?', false);
     if (!overwrite) {
@@ -324,7 +347,7 @@ export async function runInit(): Promise<void> {
     console.log('');
 
     try {
-      execSync('docker compose up -d', { stdio: 'inherit', cwd: process.cwd() });
+      execSync('docker compose up -d', { stdio: 'inherit', cwd: projectRoot });
       console.log('');
       success('Keyoku Bot is running!');
     } catch {
@@ -356,7 +379,7 @@ export async function runInit(): Promise<void> {
     info('Add the bot to your server and start chatting');
   }
 
-  log(`Dashboard:  http://localhost:18789`);
+  log(`Dashboard:  http://localhost:18790`);
   log(`Customize:  Edit workspace/IDENTITY.md and workspace/SOUL.md`);
   log(`Logs:       docker compose logs -f`);
 
