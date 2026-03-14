@@ -1,0 +1,44 @@
+{
+  "logging": {
+    "redactSensitive": "tools",
+    "redactPatterns": [
+      "sk-[a-zA-Z0-9_-]{20,}",
+      "ghp_[a-zA-Z0-9]{36}",
+      "ghu_[a-zA-Z0-9]{36}",
+      "AIza[a-zA-Z0-9_-]{35}"
+    ]
+  },
+  "gateway": {
+    "auth": {
+      "mode": "token",
+      "token": "${OPENCLAW_GATEWAY_TOKEN}"
+    },
+    "controlUi": {
+      "dangerouslyAllowHostHeaderOriginFallback": true,
+      "dangerouslyDisableDeviceAuth": true,
+      "allowInsecureAuth": true
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": "${BOT_MODEL}",
+      "heartbeat": { "target": "none" }
+    }
+  },
+  "plugins": {
+    "entries": {
+      "keyoku-memory": {
+        "enabled": true,
+        "config": {
+          "keyokuUrl": "http://localhost:18900",
+          "autoRecall": true,
+          "autoCapture": true,
+          "heartbeat": true,
+          "topK": 5,
+          "autonomy": "suggest"
+        }
+      }
+    },
+    "slots": { "memory": "keyoku-memory" }
+  }
+}

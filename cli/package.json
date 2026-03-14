@@ -1,0 +1,37 @@
+{
+  "name": "@keyoku/bot",
+  "version": "0.1.0",
+  "description": "Set up your AI bot with persistent memory in minutes",
+  "type": "module",
+  "bin": {
+    "keyoku-bot": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch"
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "keyoku",
+    "ai",
+    "bot",
+    "memory",
+    "openclaw",
+    "chatbot"
+  ],
+  "author": "Keyoku",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/keyoku-ai/keyoku-bot"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.0",
+    "typescript": "^5.7.0"
+  }
+}

@@ -1,0 +1,22 @@
+services:
+  keyoku-bot:
+    image: ghcr.io/keyoku-ai/keyoku-bot:latest
+    # Uncomment to build locally instead of using the pre-built image:
+    # build: .
+    ports:
+      - "18789:18789"
+    env_file:
+      - .env
+    volumes:
+      - bot-data:/data
+      - bot-workspace:/home/node/.openclaw/workspace
+      - bot-agents:/home/node/.openclaw/agents
+      - bot-creds:/home/node/.openclaw/credentials
+    init: true
+    restart: unless-stopped
+
+volumes:
+  bot-data:
+  bot-workspace:
+  bot-agents:
+  bot-creds:

@@ -1,0 +1,20 @@
+# Environment (contains secrets)
+.env
+
+# Node
+node_modules/
+dist/
+
+# Data
+data/
+*.db
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
