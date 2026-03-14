@@ -119,7 +119,7 @@
   <!-- Title — shifted right to balance with icon -->
   <text x="440" y="85" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', 'Fira Code', Menlo, monospace"
         font-size="46" font-weight="700" fill="#1e1b4b" text-anchor="middle" letter-spacing="-1">
-    keyoku-bot
+    Keyoku Bot
   </text>
 
   <!-- Tagline -->
