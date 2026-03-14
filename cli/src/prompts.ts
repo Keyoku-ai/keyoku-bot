@@ -85,11 +85,14 @@ export function setTotalSteps(n: number): void {
 
 export function stepHeader(label: string): void {
   currentStep++;
+  const filled = Math.round((currentStep / totalSteps) * 20);
+  const empty = 20 - filled;
+  const bar = `${c.indigo}${'━'.repeat(filled)}${c.dim}${'━'.repeat(empty)}${c.reset}`;
   console.log('');
   console.log(
-    `  ${c.indigo}${c.bold}[${currentStep}/${totalSteps}]${c.reset} ${c.white}${c.bold}${label}${c.reset}`,
+    `  ${bar}  ${c.indigo}${c.bold}${currentStep}/${totalSteps}${c.reset}`,
   );
-  console.log(`  ${c.dim}${'─'.repeat(50)}${c.reset}`);
+  console.log(`  ${c.white}${c.bold}${label}${c.reset}`);
 }
 
 export function log(msg: string): void {

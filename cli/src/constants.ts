@@ -15,10 +15,9 @@ export const c = {
 };
 
 export const BANNER = `
-${c.indigo}${c.bold}  ╭─────────────────────────────────────╮${c.reset}
-${c.indigo}${c.bold}  │${c.reset}${c.purple}          ◆  Keyoku Bot  ◆           ${c.reset}${c.indigo}${c.bold}│${c.reset}
-${c.indigo}${c.bold}  │${c.reset}${c.gray}    AI bot with persistent memory     ${c.reset}${c.indigo}${c.bold}│${c.reset}
-${c.indigo}${c.bold}  ╰─────────────────────────────────────╯${c.reset}
+${c.indigo}${c.bold}  █  █  █▀▀  █   █  █▀▀█  █  █  █  █${c.reset}
+${c.purple}${c.bold}  █▄▀   █▀▀   █ █   █  █  █▀▄   █  █${c.reset}
+${c.lilac}${c.bold}  █  █  █▄▄    █    █▄▄█  █  █  █▄▄█${c.reset}  ${c.dim}bot${c.reset}
 `;
 
 export interface ModelOption {

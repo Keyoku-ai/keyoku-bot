@@ -16,7 +16,8 @@ import { prompt, promptSecret, choose, confirm, stepHeader, log, success, warn, 
 export async function runInit(): Promise<void> {
   // ── Banner ──
   console.log(BANNER);
-  console.log(`  ${c.dim}v0.1.0${c.reset}`);
+  console.log(`  ${c.gray}AI bot with persistent memory${c.reset}  ${c.dim}v0.1.0${c.reset}`);
+  console.log(`  ${c.indigo}${'━'.repeat(52)}${c.reset}`);
   console.log('');
 
   setTotalSteps(9);
@@ -336,9 +337,9 @@ export async function runInit(): Promise<void> {
   // ── Done ──
 
   console.log('');
-  console.log(`  ${c.indigo}${c.bold}╭─────────────────────────────────────╮${c.reset}`);
-  console.log(`  ${c.indigo}${c.bold}│${c.reset}${c.green}${c.bold}           Setup Complete!            ${c.reset}${c.indigo}${c.bold}│${c.reset}`);
-  console.log(`  ${c.indigo}${c.bold}╰─────────────────────────────────────╯${c.reset}`);
+  console.log(`  ${c.green}${c.bold}${'━'.repeat(52)}${c.reset}`);
+  console.log(`  ${c.green}${c.bold}  ✔  Setup Complete${c.reset}`);
+  console.log(`  ${c.green}${c.bold}${'━'.repeat(52)}${c.reset}`);
   console.log('');
 
   if (useOAuth) {
