@@ -87,8 +87,8 @@
   <circle class="particle" cx="0" cy="140" r="1" fill="#8b5cf6" opacity="0" style="animation-delay: 4s"/>
   <circle class="particle" cx="0" cy="100" r="1.2" fill="#4f46e5" opacity="0" style="animation-delay: 8s"/>
 
-  <!-- Bot icon — large, left side -->
-  <g transform="translate(100, 65)">
+  <!-- Bot icon -->
+  <g transform="translate(190, 75)">
     <!-- Signal rings -->
     <circle class="signal" cx="0" cy="0" r="30" fill="none" stroke="#6366f1" stroke-width="1.5"/>
     <circle class="signal2" cx="0" cy="0" r="30" fill="none" stroke="#818cf8" stroke-width="1.5"/>
@@ -116,30 +116,30 @@
     <rect x="22" y="-8" width="6" height="14" rx="3" fill="#6366f1" opacity="0.4"/>
   </g>
 
-  <!-- Title — shifted right to balance with icon -->
-  <text x="480" y="85" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', 'Fira Code', Menlo, monospace"
+  <!-- Title -->
+  <text x="460" y="72" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', 'Fira Code', Menlo, monospace"
         font-size="46" font-weight="700" fill="#1e1b4b" text-anchor="middle" letter-spacing="-1">
     Keyoku Bot
   </text>
 
   <!-- Tagline -->
-  <text x="480" y="118" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif"
+  <text x="460" y="105" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif"
         font-size="17" fill="#4338ca" text-anchor="middle" letter-spacing="0.5" opacity="0.7">
     AI Bot with Persistent Memory
   </text>
 
   <!-- Subtitle pills -->
-  <g transform="translate(480, 155)" text-anchor="middle">
-    <rect x="-195" y="-14" width="85" height="24" rx="12" fill="#6366f1" opacity="0.1"/>
-    <text x="-152" y="4" font-family="ui-monospace, monospace" font-size="11" fill="#4338ca">Docker</text>
+  <g transform="translate(460, 148)" text-anchor="middle">
+    <rect x="-190" y="-14" width="85" height="24" rx="12" fill="#6366f1" opacity="0.1"/>
+    <text x="-147" y="4" font-family="ui-monospace, monospace" font-size="11" fill="#4338ca">Docker</text>
 
     <rect x="-90" y="-14" width="85" height="24" rx="12" fill="#6366f1" opacity="0.1"/>
     <text x="-47" y="4" font-family="ui-monospace, monospace" font-size="11" fill="#4338ca">Memory</text>
 
-    <rect x="15" y="-14" width="95" height="24" rx="12" fill="#6366f1" opacity="0.1"/>
-    <text x="62" y="4" font-family="ui-monospace, monospace" font-size="11" fill="#4338ca">Heartbeat</text>
+    <rect x="10" y="-14" width="95" height="24" rx="12" fill="#6366f1" opacity="0.1"/>
+    <text x="57" y="4" font-family="ui-monospace, monospace" font-size="11" fill="#4338ca">Heartbeat</text>
 
-    <rect x="125" y="-14" width="85" height="24" rx="12" fill="#6366f1" opacity="0.1"/>
-    <text x="168" y="4" font-family="ui-monospace, monospace" font-size="11" fill="#4338ca">Any LLM</text>
+    <rect x="120" y="-14" width="85" height="24" rx="12" fill="#6366f1" opacity="0.1"/>
+    <text x="163" y="4" font-family="ui-monospace, monospace" font-size="11" fill="#4338ca">Any LLM</text>
   </g>
 </svg>
