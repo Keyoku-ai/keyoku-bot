@@ -332,6 +332,35 @@ export async function runInit(): Promise<void> {
   writeFileSync(envPath, lines.join('\n'));
   success(`.env file written to ${envPath}`);
 
+  // Generate docker-compose.yml if it doesn't exist
+  const composePath = join(projectRoot, 'docker-compose.yml');
+  if (!existsSync(composePath)) {
+    const composeContent = `services:
+  keyoku-bot:
+    image: ghcr.io/keyoku-ai/keyoku-bot:latest
+    ports:
+      - "18790:18789"
+      - "18900"
+    env_file:
+      - .env
+    volumes:
+      - bot-data:/data
+      - bot-workspace:/home/node/.openclaw/workspace
+      - bot-agents:/home/node/.openclaw/agents
+      - bot-creds:/home/node/.openclaw/credentials
+    init: true
+    restart: unless-stopped
+
+volumes:
+  bot-data:
+  bot-workspace:
+  bot-agents:
+  bot-creds:
+`;
+    writeFileSync(composePath, composeContent);
+    success(`docker-compose.yml written to ${composePath}`);
+  }
+
   // ── Launch ──
 
   console.log('');
