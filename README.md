@@ -1,59 +1,120 @@
+<div align="center">
+
 # Keyoku Bot
 
-Your personal AI bot with persistent memory. Clone, init, run.
+**Your AI bot with persistent memory.**<br>
+<sub>Clone. Init. Run. It remembers everything.</sub>
 
-Powered by [OpenClaw](https://github.com/openclaw/openclaw) + [Keyoku](https://github.com/keyoku-ai/keyoku-engine).
+<br>
+
+[Quick Start](#quick-start) • [How It Works](#how-it-works) • [Customization](#customization) • [Channels](#channels)
+
+<br>
+
+[![Docker](https://img.shields.io/badge/Docker-ready-2496ED?style=flat-square&logo=docker&logoColor=white)](https://docs.docker.com/get-docker/)
+[![OpenClaw](https://img.shields.io/badge/OpenClaw-powered-6366f1?style=flat-square)](https://github.com/openclaw/openclaw)
+[![Keyoku](https://img.shields.io/badge/Keyoku-memory-a78bfa?style=flat-square)](https://github.com/keyoku-ai/keyoku-engine)
+[![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)
+
+</div>
+
+<br>
 
 ## What You Get
 
-- AI chatbot on **Telegram**, **Discord**, or via API
-- **Persistent memory** across conversations — your bot remembers things
-- **Automatic heartbeat** check-ins (reminders, deadlines, follow-ups)
-- **Customizable personality** — edit two markdown files
+<table>
+<tr>
+<td width="50%">
+
+**Conversations with memory** — your bot remembers facts, preferences, relationships, and plans across every conversation. No context window limits.
+
+</td>
+<td width="50%">
+
+**Proactive awareness** — a heartbeat system surfaces deadlines, follow-ups, and reminders without being asked. Your bot just *knows*.
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+**Any LLM, any channel** — bring your own model (OpenAI, Anthropic, Gemini) and deploy to Telegram, Discord, or API.
+
+</td>
+<td width="50%">
+
+**Your personality** — two markdown files define who your bot is. Change the name, vibe, and behavior in seconds.
+
+</td>
+</tr>
+</table>
+
+<br>
 
 ## Quick Start
 
-**Prerequisites:** [Docker Desktop](https://docs.docker.com/get-docker/) + an LLM API key (OpenAI, Anthropic, or Gemini)
+**Prerequisites:** [Docker Desktop](https://docs.docker.com/get-docker/) + an LLM API key
 
 ```bash
-# 1. Clone this repo
 git clone https://github.com/keyoku-ai/keyoku-bot.git
 cd keyoku-bot
-
-# 2. Run the setup wizard
 npx @keyoku/bot init
-
-# 3. Start the bot
 docker compose up -d
 ```
 
-That's it. Message your bot on Telegram or Discord.
+The setup wizard asks for your LLM provider, API key, and channel — then generates everything. Message your bot on Telegram or Discord.
+
+<br>
 
 ## How It Works
 
 ```
-User (Telegram/Discord) → OpenClaw Gateway → LLM (your choice)
-                                    ↕
-                              Keyoku Memory Engine
-                          (auto-recall, auto-capture,
-                           heartbeat, knowledge graph)
+                    ┌─────────────────────────────┐
+                    │        Your LLM              │
+                    │   (OpenAI / Anthropic /       │
+                    │         Gemini)               │
+                    └──────────┬──────────────────┘
+                               │
+  ┌──────────────┐    ┌────────▼────────┐    ┌──────────────────┐
+  │   Telegram   │◀──▶│    OpenClaw     │◀──▶│  Keyoku Engine   │
+  │   Discord    │    │    Gateway      │    │                  │
+  │   API        │    │                 │    │  Memory storage  │
+  └──────────────┘    │  Sessions       │    │  Semantic search │
+                      │  Tool use       │    │  Knowledge graph │
+                      │  Channels       │    │  Heartbeat       │
+                      └─────────────────┘    │  Scheduled tasks │
+                                             └──────────────────┘
 ```
 
-- **OpenClaw** handles the messaging infrastructure (channels, sessions, tool use)
-- **Keyoku** handles persistent memory (semantic search, entity extraction, scheduled reminders)
-- The LLM never sees raw infrastructure — it just knows things about users naturally
+| Layer | What It Does |
+|-------|-------------|
+| **OpenClaw** | Messaging gateway — handles channels, sessions, tool orchestration |
+| **Keyoku Engine** | Memory backend — semantic search, entity extraction, heartbeat signals |
+| **Keyoku Plugin** | Glue layer — auto-recall before responses, auto-capture after, heartbeat integration |
+| **Your LLM** | Powers conversations — never sees infrastructure, just knows things naturally |
+
+The bot stores memories automatically. When a user says something important, Keyoku extracts entities, relationships, and facts. On the next conversation, relevant memories are injected into context — the LLM references them naturally without mentioning any system.
+
+<br>
 
 ## Customization
 
-### Change the bot's personality
+### Personality
 
-Edit `workspace/IDENTITY.md` (name, vibe) and `workspace/SOUL.md` (behavior).
+Edit two files, restart:
 
-Changes take effect after restarting: `docker compose restart`
+| File | What It Controls |
+|------|-----------------|
+| `workspace/IDENTITY.md` | Name, vibe, style |
+| `workspace/SOUL.md` | Behavior, capabilities, boundaries |
 
-### Change the LLM model
+```bash
+docker compose restart
+```
 
-Edit `.env` and update `BOT_MODEL`:
+### LLM Model
+
+Edit `.env`:
 
 ```env
 # OpenAI
@@ -66,9 +127,9 @@ BOT_MODEL=anthropic/claude-haiku-4-5
 BOT_MODEL=gemini/gemini-2.5-flash
 ```
 
-### Use a cheaper LLM for memory
+### Memory LLM (Separate, Cheaper)
 
-Keyoku's extraction and embedding can run on a different (cheaper) model than your bot:
+Keyoku's extraction and embedding can run on a different model than your bot:
 
 ```env
 KEYOKU_EXTRACTION_PROVIDER=gemini
@@ -77,49 +138,111 @@ KEYOKU_EMBEDDING_PROVIDER=gemini
 KEYOKU_EMBEDDING_MODEL=gemini-embedding-001
 ```
 
-### Advanced: Edit OpenClaw config
+> [!NOTE]
+> Gemini offers a generous free tier for extraction and embeddings — ideal for keeping costs low while your bot LLM handles the heavy lifting.
 
-The bot generates `openclaw.json` at startup from `openclaw.template.json` + your `.env`. For advanced configuration (subagent limits, channel policies, etc.), edit `openclaw.template.json` and rebuild:
+### Advanced Config
 
-```bash
-docker compose build
-docker compose up -d
-```
-
-## Channel Setup
-
-- [Telegram setup guide](docs/telegram-setup.md)
-- [Discord setup guide](docs/discord-setup.md)
-
-## Useful Commands
+The bot generates `openclaw.json` at startup from `openclaw.template.json` + `.env`. For subagent limits, channel policies, or plugin tuning:
 
 ```bash
-# View logs
-docker compose logs -f
-
-# Restart after config changes
-docker compose restart
-
-# Stop the bot
-docker compose down
-
-# Rebuild after editing Dockerfile or template
+# Edit the template, then rebuild
+vim openclaw.template.json
 docker compose build && docker compose up -d
 ```
 
-## Dashboard
+<br>
 
-The OpenClaw control UI is available at `http://localhost:18789` after starting the bot.
+## Channels
 
-## Architecture
+<table>
+<tr>
+<th width="33%">Telegram</th>
+<th width="33%">Discord</th>
+<th width="33%">API Only</th>
+</tr>
+<tr>
+<td>
 
-| Component | Role |
-|-----------|------|
-| OpenClaw | Gateway, channels, agent sessions, tool orchestration |
-| Keyoku Engine | Memory storage, semantic search, heartbeat, knowledge graph |
-| Keyoku Plugin | Connects OpenClaw to Keyoku (auto-recall, auto-capture, heartbeat) |
-| Your LLM | Powers conversations (OpenAI, Anthropic, or Gemini) |
+Create a bot via [@BotFather](https://t.me/BotFather), paste the token during init.
+
+[Full guide →](docs/telegram-setup.md)
+
+</td>
+<td>
+
+Create an app at the [Developer Portal](https://discord.com/developers/applications), enable Message Content intent.
+
+[Full guide →](docs/discord-setup.md)
+
+</td>
+<td>
+
+Skip the channel step during init. Access your bot via the OpenClaw API at `localhost:18789`.
+
+</td>
+</tr>
+</table>
+
+<br>
+
+## Commands
+
+```bash
+docker compose logs -f          # View logs
+docker compose restart          # Apply config changes
+docker compose down             # Stop the bot
+docker compose up -d            # Start the bot
+```
+
+Dashboard: `http://localhost:18789`
+
+<br>
+
+## Project Structure
+
+```
+keyoku-bot/
+├── .env                        # Your config (generated by init, gitignored)
+├── docker-compose.yml          # Container orchestration
+├── Dockerfile                  # Extends OpenClaw + installs Keyoku
+├── entrypoint.sh               # Generates openclaw.json at startup
+├── openclaw.template.json      # Config template (env var substitution)
+└── workspace/
+    ├── IDENTITY.md             # Bot personality
+    ├── SOUL.md                 # Behavior rules
+    └── skills/
+        └── keyoku-memory/
+            └── SKILL.md        # Memory system instructions for the LLM
+```
+
+<br>
+
+## Built With
+
+<table>
+<tr>
+<td align="center" width="33%">
+<a href="https://github.com/openclaw/openclaw"><strong>OpenClaw</strong></a><br>
+<sub>Agent gateway</sub>
+</td>
+<td align="center" width="33%">
+<a href="https://github.com/keyoku-ai/keyoku-engine"><strong>Keyoku Engine</strong></a><br>
+<sub>Memory backend</sub>
+</td>
+<td align="center" width="33%">
+<a href="https://github.com/keyoku-ai/keyoku"><strong>Keyoku Plugin</strong></a><br>
+<sub>OpenClaw integration</sub>
+</td>
+</tr>
+</table>
+
+<br>
 
 ## License
 
-MIT
+MIT — use it however you want.
+
+<div align="center">
+<sub>Built by <a href="https://keyoku.ai">Keyoku</a></sub>
+</div>
