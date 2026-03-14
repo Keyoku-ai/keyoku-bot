@@ -116,19 +116,19 @@
   </g>
 
   <!-- Title — shifted right to balance with icon -->
-  <text x="460" y="85" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', 'Fira Code', Menlo, monospace"
+  <text x="480" y="85" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', 'Fira Code', Menlo, monospace"
         font-size="46" font-weight="700" fill="white" text-anchor="middle" letter-spacing="-1">
     Keyoku Bot
   </text>
 
   <!-- Tagline -->
-  <text x="460" y="118" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif"
+  <text x="480" y="118" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif"
         font-size="17" fill="#a5b4fc" text-anchor="middle" letter-spacing="0.5" opacity="0.85">
     AI Bot with Persistent Memory
   </text>
 
   <!-- Subtitle pills -->
-  <g transform="translate(460, 155)" text-anchor="middle">
+  <g transform="translate(480, 155)" text-anchor="middle">
     <rect x="-195" y="-14" width="85" height="24" rx="12" fill="#6366f1" opacity="0.2"/>
     <text x="-152" y="4" font-family="ui-monospace, monospace" font-size="11" fill="#a5b4fc">Docker</text>
 
