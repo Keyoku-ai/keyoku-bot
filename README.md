@@ -1,20 +1,27 @@
 <div align="center">
 
-# Keyoku Bot
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
+    <img alt="keyoku-bot" src="assets/banner-light.svg" width="800">
+  </picture>
 
-**Your AI bot with persistent memory.**<br>
-<sub>Clone. Init. Run. It remembers everything.</sub>
+  <p>
+    <strong>Your AI bot with persistent memory.</strong><br>
+    <sub>Clone. Init. Run. It remembers everything.</sub>
+  </p>
 
-<br>
+  <p>
+    <a href="#quick-start">Quick Start</a> &bull;
+    <a href="#how-it-works">How It Works</a> &bull;
+    <a href="#customization">Customization</a> &bull;
+    <a href="#channels">Channels</a>
+  </p>
 
-[Quick Start](#quick-start) • [How It Works](#how-it-works) • [Customization](#customization) • [Channels](#channels)
-
-<br>
-
-[![Docker](https://img.shields.io/badge/Docker-ready-2496ED?style=flat-square&logo=docker&logoColor=white)](https://docs.docker.com/get-docker/)
-[![OpenClaw](https://img.shields.io/badge/OpenClaw-powered-6366f1?style=flat-square)](https://github.com/openclaw/openclaw)
-[![Keyoku](https://img.shields.io/badge/Keyoku-memory-a78bfa?style=flat-square)](https://github.com/keyoku-ai/keyoku-engine)
-[![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)
+  [![Docker](https://img.shields.io/badge/Docker-ready-2496ED?style=flat-square&logo=docker&logoColor=white)](https://docs.docker.com/get-docker/)
+  [![OpenClaw](https://img.shields.io/badge/OpenClaw-powered-6366f1?style=flat-square)](https://github.com/openclaw/openclaw)
+  [![Keyoku](https://img.shields.io/badge/Keyoku-memory-a78bfa?style=flat-square)](https://github.com/keyoku-ai/keyoku-engine)
+  [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)
 
 </div>
 
