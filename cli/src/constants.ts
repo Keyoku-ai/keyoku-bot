@@ -28,7 +28,8 @@ export interface ModelOption {
 }
 
 export const BOT_PROVIDERS = [
-  { label: 'OpenAI', value: 'openai', keyEnv: 'OPENAI_API_KEY', keyPrefix: 'sk-' },
+  { label: 'OpenAI (API key)', value: 'openai', keyEnv: 'OPENAI_API_KEY', keyPrefix: 'sk-' },
+  { label: 'OpenAI (ChatGPT subscription)', value: 'openai-codex', keyEnv: '', keyPrefix: '' },
   { label: 'Anthropic', value: 'anthropic', keyEnv: 'ANTHROPIC_API_KEY', keyPrefix: 'sk-ant-' },
   { label: 'Google Gemini', value: 'gemini', keyEnv: 'GEMINI_API_KEY', keyPrefix: 'AIza' },
 ] as const;
@@ -38,6 +39,11 @@ export const BOT_MODELS: Record<string, ModelOption[]> = {
     { label: 'GPT-4.1 Mini', value: 'openai/gpt-4.1-mini', desc: 'Fast, affordable' },
     { label: 'GPT-4.1', value: 'openai/gpt-4.1', desc: 'Smartest OpenAI model' },
     { label: 'GPT-4.1 Nano', value: 'openai/gpt-4.1-nano', desc: 'Cheapest' },
+  ],
+  'openai-codex': [
+    { label: 'GPT-4.1 Mini', value: 'openai-codex/gpt-4.1-mini', desc: 'Fast, affordable' },
+    { label: 'GPT-4.1', value: 'openai-codex/gpt-4.1', desc: 'Smartest OpenAI model' },
+    { label: 'GPT-5.3 Codex', value: 'openai-codex/gpt-5.3-codex', desc: 'ChatGPT subscription model' },
   ],
   anthropic: [
     { label: 'Claude Haiku 4.5', value: 'anthropic/claude-haiku-4-5', desc: 'Fast, affordable' },

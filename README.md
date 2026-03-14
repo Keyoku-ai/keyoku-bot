@@ -53,7 +53,7 @@
 
 ## Quick Start
 
-**Prerequisites:** [Docker Desktop](https://docs.docker.com/get-docker/) + an LLM API key
+**Prerequisites:** [Docker Desktop](https://docs.docker.com/get-docker/) + an LLM API key (or a ChatGPT subscription)
 
 ```bash
 git clone https://github.com/keyoku-ai/keyoku-bot.git
@@ -117,8 +117,11 @@ docker compose restart
 Edit `.env`:
 
 ```env
-# OpenAI
+# OpenAI (API key)
 BOT_MODEL=openai/gpt-4.1-mini
+
+# OpenAI (ChatGPT subscription — no API key)
+BOT_MODEL=openai-codex/gpt-4.1-mini
 
 # Anthropic
 BOT_MODEL=anthropic/claude-haiku-4-5
@@ -126,6 +129,17 @@ BOT_MODEL=anthropic/claude-haiku-4-5
 # Gemini
 BOT_MODEL=gemini/gemini-2.5-flash
 ```
+
+### ChatGPT OAuth (No API Key)
+
+If you have a ChatGPT or Codex subscription, you can use it instead of an API key. Select **"OpenAI (ChatGPT subscription)"** during `npx @keyoku/bot init`, then authenticate after the bot starts:
+
+```bash
+docker exec -it keyoku-bot-keyoku-bot-1 \
+  openclaw models auth login --provider openai-codex
+```
+
+This opens your browser for OAuth sign-in. Tokens are stored securely inside the container and refresh automatically — no API key needed.
 
 ### Memory LLM (Separate, Cheaper)
 

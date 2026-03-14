@@ -55,10 +55,15 @@ export async function runInit(): Promise<void> {
 
   const botProvider = await choose(
     'Which LLM provider?',
-    BOT_PROVIDERS.map(p => ({ label: p.label, value: p.value, desc: undefined })),
+    BOT_PROVIDERS.map(p => ({
+      label: p.label,
+      value: p.value,
+      desc: p.value === 'openai-codex' ? 'No API key needed' : undefined,
+    })),
     0,
   );
 
+  const useOAuth = botProvider === 'openai-codex';
   const providerInfo = BOT_PROVIDERS.find(p => p.value === botProvider)!;
 
   // ── Step 3: Bot Model ──
@@ -70,30 +75,43 @@ export async function runInit(): Promise<void> {
   env['BOT_MODEL'] = botModel;
   success(`Model: ${botModel}`);
 
-  // ── Step 4: Bot API Key ──
+  // ── Step 4: Bot API Key (or OAuth notice) ──
 
-  stepHeader('API key');
-
-  const existingKey = process.env[providerInfo.keyEnv];
-  if (existingKey) {
-    info(`Found ${providerInfo.keyEnv} in environment`);
-    env[providerInfo.keyEnv] = existingKey;
-    collectedKeys.add(providerInfo.keyEnv);
-  } else {
-    log(`Get your API key from the ${providerInfo.label} dashboard.`);
-    if (botProvider === 'openai') log('https://platform.openai.com/api-keys');
-    if (botProvider === 'anthropic') log('https://console.anthropic.com/settings/keys');
-    if (botProvider === 'gemini') log('https://aistudio.google.com/apikey');
+  if (useOAuth) {
+    stepHeader('ChatGPT OAuth');
+    info('No API key needed — you\'ll sign in with your ChatGPT account.');
+    log('After the bot starts, run this command to authenticate:');
     console.log('');
+    console.log(`  ${c.cyan}docker exec -it keyoku-bot-keyoku-bot-1 \\${c.reset}`);
+    console.log(`  ${c.cyan}  openclaw models auth login --provider openai-codex${c.reset}`);
+    console.log('');
+    log('This opens a browser for OAuth sign-in. Your tokens are stored');
+    log('securely inside the container and refresh automatically.');
+    success('Will configure OAuth after launch');
+  } else {
+    stepHeader('API key');
 
-    const key = await promptSecret(`${providerInfo.label} API key:`);
-    if (!key) {
-      fail('API key is required');
-      process.exit(1);
+    const existingKey = process.env[providerInfo.keyEnv];
+    if (existingKey) {
+      info(`Found ${providerInfo.keyEnv} in environment`);
+      env[providerInfo.keyEnv] = existingKey;
+      collectedKeys.add(providerInfo.keyEnv);
+    } else {
+      log(`Get your API key from the ${providerInfo.label} dashboard.`);
+      if (botProvider === 'openai') log('https://platform.openai.com/api-keys');
+      if (botProvider === 'anthropic') log('https://console.anthropic.com/settings/keys');
+      if (botProvider === 'gemini') log('https://aistudio.google.com/apikey');
+      console.log('');
+
+      const key = await promptSecret(`${providerInfo.label} API key:`);
+      if (!key) {
+        fail('API key is required');
+        process.exit(1);
+      }
+      env[providerInfo.keyEnv] = key;
+      collectedKeys.add(providerInfo.keyEnv);
+      success('API key saved');
     }
-    env[providerInfo.keyEnv] = key;
-    collectedKeys.add(providerInfo.keyEnv);
-    success('API key saved');
   }
 
   // ── Step 5: Keyoku Extraction LLM ──
@@ -322,6 +340,14 @@ export async function runInit(): Promise<void> {
   console.log(`  ${c.indigo}${c.bold}│${c.reset}${c.green}${c.bold}           Setup Complete!            ${c.reset}${c.indigo}${c.bold}│${c.reset}`);
   console.log(`  ${c.indigo}${c.bold}╰─────────────────────────────────────╯${c.reset}`);
   console.log('');
+
+  if (useOAuth) {
+    warn('Run this to complete ChatGPT OAuth sign-in:');
+    console.log('');
+    console.log(`  ${c.cyan}docker exec -it keyoku-bot-keyoku-bot-1 \\${c.reset}`);
+    console.log(`  ${c.cyan}  openclaw models auth login --provider openai-codex${c.reset}`);
+    console.log('');
+  }
 
   if (channel === 'telegram' && env['TELEGRAM_BOT_TOKEN']) {
     info('Message your bot on Telegram to start chatting');
