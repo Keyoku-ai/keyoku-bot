@@ -99,7 +99,7 @@ export async function runInit(): Promise<void> {
     info('No API key needed — you\'ll sign in with your ChatGPT account.');
     log('After the bot starts, run this command to authenticate:');
     console.log('');
-    console.log(`  ${c.cyan}docker compose exec keyoku-bot openclaw models auth login --provider openai-codex${c.reset}`);
+    console.log(`  ${c.cyan}docker compose exec -it keyoku-bot openclaw models auth login --provider openai-codex${c.reset}`);
     console.log('');
     log('This opens a browser for OAuth sign-in. Your tokens are stored');
     log('securely inside the container and refresh automatically.');
@@ -396,7 +396,7 @@ volumes:
   if (useOAuth) {
     warn('Run this to complete ChatGPT OAuth sign-in:');
     console.log('');
-    console.log(`  ${c.cyan}docker compose exec keyoku-bot openclaw models auth login --provider openai-codex${c.reset}`);
+    console.log(`  ${c.cyan}docker compose exec -it keyoku-bot openclaw models auth login --provider openai-codex${c.reset}`);
     console.log('');
   }
 
