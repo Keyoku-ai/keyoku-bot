@@ -1,7 +1,7 @@
 services:
   keyoku-bot:
     image: ghcr.io/keyoku-ai/keyoku-bot:latest
-    # build: .  # Uncomment for local builds
+    build: .
     ports:
       - "18790:18789"
       - "18900"

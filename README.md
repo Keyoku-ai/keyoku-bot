@@ -142,8 +142,7 @@ BOT_MODEL=gemini/gemini-2.5-flash
 If you have a ChatGPT or Codex subscription, you can use it instead of an API key. Select **"OpenAI (ChatGPT subscription)"** during `npx @keyoku/bot init`, then authenticate after the bot starts:
 
 ```bash
-docker exec -it keyoku-bot-keyoku-bot-1 \
-  openclaw models auth login --provider openai-codex
+docker compose exec keyoku-bot openclaw models auth login --provider openai-codex
 ```
 
 This opens your browser for OAuth sign-in. Tokens are stored securely inside the container and refresh automatically — no API key needed.
