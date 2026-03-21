@@ -3,7 +3,12 @@
 # Runs during `docker build` as root.
 set -e
 
-KEYOKU_VERSION="v0.3.0"
+# Fetch latest release tag from GitHub API (falls back to hardcoded if offline)
+KEYOKU_VERSION=$(curl -fsSL https://api.github.com/repos/keyoku-ai/keyoku-engine/releases/latest | grep -o '"tag_name": *"[^"]*"' | head -1 | cut -d'"' -f4) || true
+if [ -z "$KEYOKU_VERSION" ]; then
+  KEYOKU_VERSION="v0.4.1"
+  echo "[install-keyoku] Could not fetch latest version, using fallback ${KEYOKU_VERSION}"
+fi
 ARCH=$(dpkg --print-architecture)  # amd64 or arm64
 
 # Map Debian arch to Go arch
