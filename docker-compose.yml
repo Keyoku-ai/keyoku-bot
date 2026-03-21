@@ -4,7 +4,7 @@ services:
     build: .
     ports:
       - "18790:18789"
-      - "18900"
+      - "18900:18900"
     env_file:
       - .env
     volumes:
@@ -14,6 +14,9 @@ services:
       - bot-creds:/home/node/.openclaw/credentials
     init: true
     restart: unless-stopped
+
+  # Dashboard is now embedded in the keyoku engine binary.
+  # Access at http://localhost:18900/dashboard/
 
 volumes:
   bot-data:
