@@ -47,6 +47,16 @@ for i in $(seq 1 30); do
   sleep 1
 done
 
+# Background version check (non-blocking)
+(
+  CURRENT=$(curl -sf http://localhost:${KEYOKU_PORT:-18900}/api/v1/health | jq -r '.version // empty')
+  LATEST=$(curl -sf https://api.github.com/repos/keyoku-ai/keyoku-engine/releases/latest | jq -r '.tag_name // empty')
+  if [ -n "$CURRENT" ] && [ -n "$LATEST" ] && [ "$CURRENT" != "$LATEST" ] && [ "v$CURRENT" != "$LATEST" ]; then
+    echo "[keyoku-bot] Update available: $CURRENT → $LATEST"
+    echo "[keyoku-bot] Rebuild image to update: docker compose build --no-cache && docker compose up -d"
+  fi
+) &
+
 # Start OpenClaw gateway
 echo "[keyoku-bot] Starting OpenClaw gateway..."
 exec node openclaw.mjs gateway --allow-unconfigured --bind lan --port 18789
